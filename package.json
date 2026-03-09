@@ -1,0 +1,24 @@
+{
+  "name": "apiaberta-js",
+  "version": "1.0.0",
+  "description": "JavaScript/TypeScript SDK for the API Aberta platform — Portuguese public data API",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./src/index.js",
+  "exports": {
+    ".": {
+      "import": "./src/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "types": "./src/index.d.ts",
+  "files": ["src", "dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "node scripts/build-cjs.js",
+    "test": "node --experimental-vm-modules tests/basic.js"
+  },
+  "keywords": ["portugal", "api", "open-data", "fuel", "weather", "ipma", "sdk"],
+  "author": "API Aberta",
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}
