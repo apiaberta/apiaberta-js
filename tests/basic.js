@@ -73,6 +73,21 @@ await test('weatherCity() throws without cityId', async () => {
   }
 })
 
+await test('bdpRates() method exists', async () => {
+  const api = new ApiAberta()
+  if (typeof api.bdpRates !== 'function') throw new Error('bdpRates not a function')
+})
+
+await test('bdpLendingRates() method exists', async () => {
+  const api = new ApiAberta()
+  if (typeof api.bdpLendingRates !== 'function') throw new Error('bdpLendingRates not a function')
+})
+
+await test('bdpMeta() method exists', async () => {
+  const api = new ApiAberta()
+  if (typeof api.bdpMeta !== 'function') throw new Error('bdpMeta not a function')
+})
+
 // Integration tests (require network / real API)
 const RUN_INTEGRATION = process.env.APIABERTA_KEY || process.env.RUN_INTEGRATION
 
@@ -107,6 +122,21 @@ if (RUN_INTEGRATION) {
   await test('api.incidents() returns meta + data', async () => {
     const data = await api.incidents({ active: false, limit: 5 })
     if (!data.meta || !Array.isArray(data.data)) throw new Error('wrong shape')
+  })
+
+  await test('api.bdpRates() returns data array', async () => {
+    const data = await api.bdpRates()
+    if (!Array.isArray(data.data)) throw new Error('data not array')
+  })
+
+  await test('api.bdpLendingRates() returns data array', async () => {
+    const data = await api.bdpLendingRates()
+    if (!Array.isArray(data.data)) throw new Error('data not array')
+  })
+
+  await test('api.bdpMeta() returns endpoints array', async () => {
+    const data = await api.bdpMeta()
+    if (!Array.isArray(data.endpoints)) throw new Error('endpoints not array')
   })
 }
 

@@ -4,7 +4,7 @@
  */
 
 const DEFAULT_BASE_URL = 'https://api.apiaberta.pt/v1'
-const SDK_VERSION = '1.0.0'
+const SDK_VERSION = '1.1.0'
 
 export class ApiAberta {
   /**
@@ -170,6 +170,31 @@ export class ApiAberta {
    */
   async contracts (opts = {}) {
     return this._fetch('/base/contracts', opts)
+  }
+
+  // ─── Banco de Portugal (BdP) ─────────────────────────────────────────────
+
+  /**
+   * Get ECB key interest rates and €STR from Banco de Portugal BPstat.
+   * Includes MRO, deposit facility, marginal lending facility, and €STR.
+   */
+  async bdpRates () {
+    return this._fetch('/bdp/rates')
+  }
+
+  /**
+   * Get bank lending and deposit rates in Portugal.
+   * Includes housing loans, consumer credit, and term deposit rates.
+   */
+  async bdpLendingRates () {
+    return this._fetch('/bdp/lending-rates')
+  }
+
+  /**
+   * Get connector-bdp metadata and full series catalogue.
+   */
+  async bdpMeta () {
+    return this._fetch('/bdp/meta')
   }
 
   // ─── Platform ─────────────────────────────────────────────────────────────
