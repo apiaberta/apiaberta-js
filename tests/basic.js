@@ -88,6 +88,31 @@ await test('bdpMeta() method exists', async () => {
   if (typeof api.bdpMeta !== 'function') throw new Error('bdpMeta not a function')
 })
 
+await test('geoDistricts() method exists', async () => {
+  const api = new ApiAberta()
+  if (typeof api.geoDistricts !== 'function') throw new Error('geoDistricts not a function')
+})
+
+await test('geoMunicipalities() method exists', async () => {
+  const api = new ApiAberta()
+  if (typeof api.geoMunicipalities !== 'function') throw new Error('geoMunicipalities not a function')
+})
+
+await test('geoMunicipality() method exists', async () => {
+  const api = new ApiAberta()
+  if (typeof api.geoMunicipality !== 'function') throw new Error('geoMunicipality not a function')
+})
+
+await test('geoParishes() method exists', async () => {
+  const api = new ApiAberta()
+  if (typeof api.geoParishes !== 'function') throw new Error('geoParishes not a function')
+})
+
+await test('geoPostal() method exists', async () => {
+  const api = new ApiAberta()
+  if (typeof api.geoPostal !== 'function') throw new Error('geoPostal not a function')
+})
+
 // Integration tests (require network / real API)
 const RUN_INTEGRATION = process.env.APIABERTA_KEY || process.env.RUN_INTEGRATION
 

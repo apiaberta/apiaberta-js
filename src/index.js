@@ -4,7 +4,7 @@
  */
 
 const DEFAULT_BASE_URL = 'https://api.apiaberta.pt/v1'
-const SDK_VERSION = '1.1.0'
+const SDK_VERSION = '1.2.0'
 
 export class ApiAberta {
   /**
@@ -195,6 +195,64 @@ export class ApiAberta {
    */
   async bdpMeta () {
     return this._fetch('/bdp/meta')
+  }
+
+  // ─── Geographic Data (geoapi.pt) ─────────────────────────────────────────
+
+  /**
+   * List all Portuguese districts.
+   * @param {object} [opts]
+   * @param {boolean} [opts.geojson] - Include GeoJSON geometry (default false)
+   */
+  async geoDistricts (opts = {}) {
+    return this._fetch('/geo/districts', opts)
+  }
+
+  /**
+   * Get a single district by codigoine.
+   * @param {string} id - District codigoine (e.g. "11" for Lisboa)
+   */
+  async geoDistrict (id) {
+    if (!id) throw new ApiAbertaError('id is required', 400)
+    return this._fetch(`/geo/districts/${id}`)
+  }
+
+  /**
+   * List municipalities, optionally filtered by district name.
+   * @param {object} [opts]
+   * @param {string} [opts.district] - Filter by district name
+   * @param {number} [opts.page]
+   * @param {number} [opts.limit]    - Default 50
+   */
+  async geoMunicipalities (opts = {}) {
+    return this._fetch('/geo/municipalities', opts)
+  }
+
+  /**
+   * Get a single municipality by slug (e.g. "lisboa", "porto").
+   * @param {string} slug - Municipality slug
+   */
+  async geoMunicipality (slug) {
+    if (!slug) throw new ApiAbertaError('slug is required', 400)
+    return this._fetch(`/geo/municipalities/${slug}`)
+  }
+
+  /**
+   * Get parishes of a municipality.
+   * @param {string} slug - Municipality slug
+   */
+  async geoParishes (slug) {
+    if (!slug) throw new ApiAbertaError('slug is required', 400)
+    return this._fetch(`/geo/municipalities/${slug}/parishes`)
+  }
+
+  /**
+   * Lookup a Portuguese postal code (format XXXX-XXX).
+   * @param {string} code - Postal code (e.g. "1000-001")
+   */
+  async geoPostal (code) {
+    if (!code) throw new ApiAbertaError('code is required', 400)
+    return this._fetch(`/geo/postal/${encodeURIComponent(code)}`)
   }
 
   // ─── Platform ─────────────────────────────────────────────────────────────

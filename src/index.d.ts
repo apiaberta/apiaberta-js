@@ -153,6 +153,45 @@ export class ApiAbertaError extends Error {
   constructor(message: string, statusCode?: number, body?: unknown)
 }
 
+export interface District {
+  codigoine: string
+  name: string
+  geojson?: unknown
+}
+
+export interface Municipality {
+  slug: string
+  name: string
+  district: string
+  area_km2?: number
+  population?: number
+}
+
+export interface Parish {
+  name: string
+  municipality: string
+  district: string
+}
+
+export interface GeoDistrictsResponse {
+  count: number
+  data: District[]
+}
+
+export interface GeoMunicipalitiesResponse {
+  total: number
+  page: number
+  limit: number
+  pages: number
+  data: Municipality[]
+}
+
+export interface GeoParishesResponse {
+  municipality: string
+  count: number
+  data: Parish[]
+}
+
 export class ApiAberta {
   constructor(options?: ApiAbertaOptions)
 
@@ -166,6 +205,15 @@ export class ApiAberta {
   stats(opts?: { indicator?: string }): Promise<StatsResponse>
   ev(opts?: {}): Promise<EvResponse>
   contracts(opts?: { query?: string; contractType?: string; procedureType?: string; from?: string; to?: string; page?: number; limit?: number }): Promise<ContractsResponse>
+  bdpRates(): Promise<unknown>
+  bdpLendingRates(): Promise<unknown>
+  bdpMeta(): Promise<unknown>
+  geoDistricts(opts?: { geojson?: boolean }): Promise<GeoDistrictsResponse>
+  geoDistrict(id: string): Promise<District>
+  geoMunicipalities(opts?: { district?: string; page?: number; limit?: number }): Promise<GeoMunicipalitiesResponse>
+  geoMunicipality(slug: string): Promise<Municipality>
+  geoParishes(slug: string): Promise<GeoParishesResponse>
+  geoPostal(code: string): Promise<unknown>
   status(): Promise<PlatformStatus>
   usage(): Promise<UsageResponse>
 }
